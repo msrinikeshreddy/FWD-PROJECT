@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WPL Webpage</title>
+
+<style>
+:root{
+    --primary:#e91e63;
+    --dark:#333;
+    --light:#f9f9f9;
+}
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    line-height:1.6;
+    background:var(--light);
+}
+
+/* Header */
+header{
+    background:var(--primary);
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+/* Navigation */
+nav{
+    background:var(--dark);
+    padding:10px;
+    display:flex;
+    justify-content:center;
+}
+
+nav a{
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+
+/* Sections */
+section{
+    padding:20px;
+    margin:15px;
+    background:white;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+
+/* Flexbox team layout */
+.teams{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+}
+
+.team-card{
+    width:200px;
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+    border-radius:8px;
+    transition:transform 0.3s;
+}
+
+.team-card:hover{
+    transform:scale(1.05);
+}
+
+/* Grid layout for matches */
+.matches{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:15px;
+}
+
+/* Table styling */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    border:1px solid #999;
+    padding:8px;
+    text-align:center;
+}
+
+th{
+    background:var(--primary);
+    color:white;
+}
+
+/* Form styling */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, select, textarea{
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#c2185b;
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.fade{
+    animation:fadeIn 2s ease-in;
+}
+
+/* Media Query */
+@media(max-width:600px){
+    nav{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Women's Premier League (WPL)</h1>
+    <p class="fade">Celebrating Women's Cricket</p>
+</header>
+
+<nav aria-label="Main Navigation">
+    <a href="#teams">Teams</a>
+    <a href="#matches">Matches</a>
+    <a href="#points">Points Table</a>
+    <a href="#form">Fan Form</a>
+</nav>
+
+<main>
+
+<section id="teams">
+    <h2>WPL Teams</h2>
+    <div class="teams">
+        <article class="team-card">
+            <img src="https://via.placeholder.com/150" alt="Mumbai Indians Logo">
+            <h3>Mumbai Indians</h3>
+        </article>
+
+        <article class="team-card">
+            <img src="https://via.placeholder.com/150" alt="RCB Logo">
+            <h3>RCB Women</h3>
+        </article>
+
+        <article class="team-card">
+            <img src="https://via.placeholder.com/150" alt="Delhi Capitals Logo">
+            <h3>Delhi Capitals</h3>
+        </article>
+    </div>
+</section>
+
+<section id="matches">
+    <h2>Upcoming Matches</h2>
+    <div class="matches">
+        <div>MI vs RCB<br><small>March 5</small></div>
+        <div>DC vs UPW<br><small>March 6</small></div>
+        <div>GG vs MI<br><small>March 7</small></div>
+    </div>
+</section>
+
+<section id="points">
+    <h2>Points Table</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Team</th>
+                <th>Matches</th>
+                <th>Wins</th>
+                <th>Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Mumbai Indians</td>
+                <td>5</td>
+                <td>4</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td>RCB Women</td>
+                <td>5</td>
+                <td>3</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>Delhi Capitals</td>
+                <td>5</td>
+                <td>2</td>
+                <td>4</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="form">
+    <h2>Fan Registration Form</h2>
+    <form>
+        <label for="name">Name</label>
+        <input type="text" id="name" required placeholder="Enter your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="Enter your email">
+
+        <label for="team">Favorite Team</label>
+        <select id="team" required>
+            <option value="">Select</option>
+            <option>Mumbai Indians</option>
+            <option>RCB Women</option>
+            <option>Delhi Capitals</option>
+        </select>
+
+        <label for="msg">Why do you like WPL?</label>
+        <textarea id="msg" rows="3"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 WPL Fan Page | HTML + Internal CSS</p>
+</footer>
+
+</body>
+</html>

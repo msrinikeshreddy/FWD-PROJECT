@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Palindrome Java</title>
+<style>
+body{font-family:Arial;background:#eef2ff;padding:40px;}
+.container{background:white;padding:25px;border-radius:10px;max-width:800px;margin:auto;}
+pre{background:#0f172a;color:#e2e8f0;padding:15px;border-radius:8px;}
+.btn{display:inline-block;margin-top:20px;padding:8px 14px;background:black;color:white;border-radius:6px;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Palindrome Program</h1>
+
+<pre>
+class Palindrome {
+    public static void main(String[] args) {
+        int n = 121, r, rev = 0, temp = n;
+        while(n > 0) {
+            r = n % 10;
+            rev = rev * 10 + r;
+            n = n / 10;
+        }
+        if(temp == rev)
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
+    }
+}
+</pre>
+
+<a href="java.html" class="btn">⬅ Back to Java Programs</a>
+
+</div>
+</body>
+</html>
